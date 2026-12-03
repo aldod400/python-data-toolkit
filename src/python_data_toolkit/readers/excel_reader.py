@@ -2,6 +2,7 @@ from typing import Any, Iterator
 from openpyxl import load_workbook
 
 from python_data_toolkit.readers.file_reader import FileReaderStrategy
+from python_data_toolkit.readers.row_parser import validate_headers, parse_row
 
 
 class ExcelReader(FileReaderStrategy):
@@ -11,18 +12,19 @@ class ExcelReader(FileReaderStrategy):
         try:
             worksheet = workbook.active
 
-            assert worksheet is not None
-            rows = worksheet.iter_rows(values_only=True)
+            if worksheet is None:
+                raise ValueError("Excel file has no active worksheet")
 
+            rows = worksheet.iter_rows(values_only=True)
             headers = next(rows, None)
 
             if headers is None:
                 raise ValueError("Excel file is empty")
 
-            headers = [str(header) for header in headers]
+            headers = validate_headers(headers)
 
             for row in rows:
-                yield dict(zip(headers, row))
+                yield parse_row(headers, row)
 
         finally:
             workbook.close()
