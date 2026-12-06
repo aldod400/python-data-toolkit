@@ -1,0 +1,8 @@
+id,name,department,email,notes
+1," Alice Smith ",Engineering,alice.smith@example.com," Prefers remote "
+2,Bob Jones,Marketing,bob.jones@example.com,"Joined in 2024, based in Berlin"
+3,Carol Chen,Support,carol.chen@example.com,Active
+1," Alice Smith ",Engineering,alice.smith@example.com," Prefers remote "
+,,,,
+4,"   ",Sales,"   ","   "
+5,Dana Patel,,dana.patel@example.com,
