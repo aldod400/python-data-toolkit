@@ -8,7 +8,7 @@ class EmptyRowsTransformation(TransformationStrategy):
         for row in rows:
             if any(
                 value is not None
-                and (not isinstance(value, str) or value.strip() != "")
+                and (not isinstance(value, str) or bool(value.strip()))
                 for value in row.values()
             ):
                 yield row

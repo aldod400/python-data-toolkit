@@ -1,13 +1,14 @@
 from python_data_toolkit.services.transformations.transformation_strategy import (
     TransformationStrategy,
 )
-from typing import Any, Iterator
+from typing import Any, Iterator, Sequence
 
 
 class TransformationPipeline:
+
     def __init__(
         self,
-        transformations: list[TransformationStrategy],
+        transformations: Sequence[TransformationStrategy],
     ) -> None:
         self.transformations = transformations
 
